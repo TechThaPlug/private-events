@@ -1,0 +1,25 @@
+<h1>Upcoming Events</h1>
+
+<% if user_signed_in? %>
+  <p>Welcome, <%= current_user.email %>!</p>
+  <%= link_to "Create an Event", new_event_path %>
+<% else %>
+  <p>
+    <%= link_to "Sign Up", new_user_registration_path %> |
+    <%= link_to "Log In", new_user_session_path %>
+  </p>
+<% end %>
+
+<% if @events.any? %>
+  <% @events.each do |event| %>
+    <article>
+      <h2><%= link_to event.name, event_path(event) %></h2>
+      <p><strong>Date:</strong> <%= event.date&.strftime("%B %d, %Y at %I:%M %p") %></p>
+      <p><strong>Location:</strong> <%= event.location %></p>
+      <p><strong>Created by:</strong> <%= event.creator.email %></p>
+    </article>
+    <hr>
+  <% end %>
+<% else %>
+  <p>No events have been created yet.</p>
+<% end %>

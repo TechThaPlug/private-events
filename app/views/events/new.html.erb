@@ -1,0 +1,45 @@
+<h1>Create a New Event</h1>
+
+<%= form_with model: @event do |form| %>
+  <% if @event.errors.any? %>
+    <div>
+      <h2><%= pluralize(@event.errors.count, "error") %> prevented this event from being saved:</h2>
+      <ul>
+        <% @event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Event Name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
+
+  <div>
+    <%= form.label :date, "Date and Time" %>
+    <%= form.datetime_local_field :date, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :location %>
+    <%= form.text_field :location, required: true %>
+  </div>
+
+  <div>
+      <%= form.check_box :private %>
+      <%= form.label :private, "Make this event private" %>
+  </div>
+
+  <div>
+    <%= form.submit "Create Event" %>
+  </div>
+<% end %>
+
+<p><%= link_to "Back to Events", events_path %></p>

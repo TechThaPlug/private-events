@@ -1,0 +1,54 @@
+<h1><%= @user.email %>'s Profile</h1>
+
+<hr>
+
+<h2>Events Created</h2>
+
+<% if @created_events.any? %>
+  <ul>
+    <% @created_events.each do |event| %>
+      <li>
+        <%= link_to event.name, event_path(event) %>
+        — <%= event.date&.strftime("%B %d, %Y at %I:%M %p") %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>This user hasn't created any events yet.</p>
+<% end %>
+
+<hr>
+
+<h2>Upcoming Events Attending</h2>
+
+<% if @upcoming_events.any? %>
+  <ul>
+    <% @upcoming_events.each do |event| %>
+      <li>
+        <%= link_to event.name, event_path(event) %>
+        — <%= event.date&.strftime("%B %d, %Y at %I:%M %p") %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No upcoming events.</p>
+<% end %>
+
+<hr>
+
+<h2>Past Events Attended</h2>
+
+<% if @past_events.any? %>
+  <ul>
+    <% @past_events.each do |event| %>
+      <li>
+        <%= link_to event.name, event_path(event) %>
+        — <%= event.date&.strftime("%B %d, %Y at %I:%M %p") %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No past events.</p>
+<% end %>
+
+<p><%= link_to "Back to Events", events_path %></p>

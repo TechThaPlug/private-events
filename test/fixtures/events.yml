@@ -1,0 +1,15 @@
+one:
+  name: First Event
+  description: First test Event
+  date: 2027-01-01 18:00:00
+  location: Nairobi
+  creator: one
+  private: false
+
+two:
+  name: Second Event
+  description: Second test Event
+  date: 2027-02-01 18:00:00
+  location: Mombasa
+  creator: two
+  private: true
